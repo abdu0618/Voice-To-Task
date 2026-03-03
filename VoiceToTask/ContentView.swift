@@ -2,23 +2,34 @@
 //  ContentView.swift
 //  VoiceToTask
 //
-//  Created by hafi on 2026-03-02.
+//  Tab container: Tasks and Progress.
 //
 
 import SwiftUI
+import CoreData
 
 struct ContentView: View {
+    @State private var viewModel = TaskViewModel(context: PersistenceController.shared.viewContext)
+
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        TabView {
+            TasksView(viewModel: viewModel)
+                .tabItem {
+                    Label("Tasks", systemImage: "checklist")
+                }
+
+            ProgressGalleryView(viewModel: viewModel)
+                .tabItem {
+                    Label("Progress", systemImage: "photo.on.rectangle.angled")
+                }
         }
-        .padding()
+        .tint(AppTheme.accent)
+        .background(AppTheme.background.ignoresSafeArea())
     }
 }
 
 #Preview {
     ContentView()
+        .environment(\.managedObjectContext, PersistenceController.shared.viewContext)
 }
+
